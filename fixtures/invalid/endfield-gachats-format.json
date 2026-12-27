@@ -1,0 +1,50 @@
+{
+  "info": {
+    "format": "AKIGF",
+    "version": "v1.0",
+    "export_app": "反例：首条记录的 gachaTs 为 10 位秒级时间戳",
+    "export_app_version": "1.0.0",
+    "export_timestamp": 1796436000000
+  },
+  "endfield": [
+    {
+      "serverId": "1",
+      "roleId": "1234567890",
+      "lang": "zh-cn",
+      "list": [
+        {
+          "record_type": "char",
+          "seqId": "873",
+          "kind": "draw",
+          "nameText": "安塔尔",
+          "rarity": 4,
+          "isNew": false,
+          "gachaTs": "1787313960",
+          "poolId": "special_1_4_2",
+          "poolName": "晨星于此闪耀",
+          "poolVersion": null,
+          "pool_type": "E_CharacterGachaPoolType_Special",
+          "charId": "chr_0023_antal",
+          "charName": "安塔尔",
+          "isFree": false
+        },
+        {
+          "record_type": "char",
+          "seqId": "871",
+          "kind": "draw",
+          "nameText": "秋栗",
+          "rarity": 4,
+          "isNew": false,
+          "gachaTs": "1787227267000",
+          "poolId": "special_1_4_2",
+          "poolName": "晨星于此闪耀",
+          "poolVersion": null,
+          "pool_type": "E_CharacterGachaPoolType_Special",
+          "charId": "chr_0019_karin",
+          "charName": "秋栗",
+          "isFree": false
+        }
+      ]
+    }
+  ]
+}

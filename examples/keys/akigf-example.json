@@ -1,0 +1,7 @@
+{
+  "provider": "akigf-example",
+  "kid": "RgJhYStSWCRNuw2nTOzwXPXclLPXS_9YLHq1u7cQ0iw",
+  "alg": "PS256",
+  "status": "active",
+  "public_key": "MIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEAmFODKfsYktTy2dVrDUvRpbX4oblKKeuVR7DrC0WomYNWDEU_xLoI1TaURbO9sVWTTD4S6lHGih-TbCZ67T3Dn5kfymG519ZHNJrEI6s6nyzOn-wkMWbk1M--7L_DJKMc9q3V7lihgiSVV269RJs6cZlE8GRFbZW97gMPHvMsKoGRKrb9y3JkY4z4g10F-CoEFAU4TTeu6dtNTEbTozxbrGhtXo4L7FVdUt4j-2fBrbHih8gqn10hG2VLtEbTyZuS7S67H92ug81Pqxz2PvtTp8mdp9nJcRMThR7eqYpKLkC0559Tg9cMVQ_ZY0cKph1u-E5VAZ5LPgwrOg5Mcatslp3vC2quU5dIiO2n9SmfHuWtvK_kJNlJjVweQEV7OrxKTKMiwTpTuZq2RjWnKFWzaBvaOgiA-USmJHZudRAvwoZTGfBdbkJPgeXcmvzzj_HwavPETO4Yi1IwPsZ6-Jdb3PidtwpbGmT8p8pTsQc35AyxsNaXcuZ_KHnt0o0-PjW_AgMBAAE"
+}

@@ -1,0 +1,77 @@
+{
+  "info": {
+    "format": "AKIGF",
+    "version": "v1.0",
+    "export_app": "AKIGF 签名示例（虚构数据）",
+    "export_app_version": "1.0.0",
+    "export_timestamp": 1796436000000
+  },
+  "signature": {
+    "profile": "AKIGF-RSA-PSS-v1",
+    "provider": "akigf-example",
+    "kid": "RgJhYStSWCRNuw2nTOzwXPXclLPXS_9YLHq1u7cQ0iw",
+    "value": "h7QbzVGMGDN_2Ya8RuJPQDbFM9_9kIZh1mz7CX87qY4WLlbUucHqs_XQ7xhsjarSd3P18ZO1imRH94WwjRs5JtEgiKU0e8uUKB_h4K1TZKp_HK1WXJtl-4YzUkSgOp4UZXD2W8_uZkiVN2dNeD7pQFMKhmkKf_L-HHljqa-Sco7CGCe-wHRP_IrqdMfpAzcZLwLlHem54AwsGNF5VGWs3rbsh3eTt3PZMCFdu5nC-lqpM37olIqcsNgIKUqVt8wEu-AWUCrvH2AmA4E3IwleTGq0Sgi2CMYCZ7-58PxGQ-Tw8M_34m7p7n1YQo2lH7_dslL89E2uJORPO3QOkr_HDs8j1NQGx5s3bqLVB2yoMbpOVIcuzQisDpEadvCy1vRzdoBfBwOP6d7NRWcrsSGaitoFkXFYF8-3DIchKoHpmsY4pDfbPdVAb_nDW4G86-MkDQukFuZXYfGSGVFzu52IJsb-qwP2kLBK-Id2jOyiy3qpLiKwl9kWhjF1Gb0M2dIX"
+  },
+  "arknights": [
+    {
+      "uid": "12345678",
+      "channelMasterId": 1,
+      "list": [
+        {
+          "gachaTs": "1770697079082",
+          "pos": 0,
+          "category": "normal",
+          "poolId": "NORM_EXAMPLE_01",
+          "poolName": "常驻标准寻访",
+          "charId": "char_103_angel",
+          "charName": "能天使",
+          "rarity": 5,
+          "isNew": true,
+          "someservice_note": "首名 6★ 干员 <\"能天使\" & 常驻寻访> 🎉",
+          "someservice_luck": 98.5
+        }
+      ]
+    }
+  ],
+  "endfield": [
+    {
+      "serverId": "1",
+      "roleId": "1234567890",
+      "lang": "zh-cn",
+      "list": [
+        {
+          "record_type": "char",
+          "seqId": "1025",
+          "kind": "draw",
+          "nameText": "祀",
+          "rarity": 6,
+          "isNew": true,
+          "gachaTs": "1792037743436",
+          "poolId": "special_1_6_1",
+          "poolName": "万物更新",
+          "poolVersion": null,
+          "pool_type": "E_CharacterGachaPoolType_Special",
+          "charId": "chr_0036_jsspsi",
+          "charName": "祀",
+          "isFree": false
+        },
+        {
+          "record_type": "weapon",
+          "seqId": "60",
+          "kind": "draw",
+          "nameText": "玉中身",
+          "rarity": 6,
+          "isNew": true,
+          "gachaTs": "1792037982199",
+          "poolId": "weaponbox_1_6_1",
+          "poolName": "篆玉申领",
+          "poolVersion": null,
+          "poolType": "normal",
+          "weaponId": "wpn_claym_0018",
+          "weaponName": "玉中身",
+          "weaponType": "E_WeaponType_Claymores"
+        }
+      ]
+    }
+  ]
+}

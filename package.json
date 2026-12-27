@@ -1,0 +1,29 @@
+{
+  "name": "@akigf/validator",
+  "version": "1.0.0-dev.0",
+  "description": "AKIGF v1 archive validator for browsers and Node.js",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/typescript/index.d.ts",
+      "import": "./dist/typescript/index.js"
+    },
+    "./core": {
+      "types": "./dist/typescript/core.d.ts",
+      "import": "./dist/typescript/core.js"
+    }
+  },
+  "files": ["dist/typescript", "dist/schema/akigf-v1.0.schema.json", "docs/zh/README.md", "docs/en/README.md"],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && node --test tests/node/*.test.js tests/typescript/*.test.mjs",
+    "prepack": "npm run build"
+  },
+  "dependencies": {
+    "ajv": "8.20.0"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3"
+  }
+}

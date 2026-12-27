@@ -1,0 +1,60 @@
+{
+  "info": {
+    "format": "AKIGF",
+    "version": "v1.0",
+    "export_app": "反例：记录从旧到新排列，与官方接口的返回顺序相反",
+    "export_app_version": "1.0.0",
+    "export_timestamp": 1796436000000
+  },
+  "endfield": [
+    {
+      "serverId": "1",
+      "roleId": "1234567890",
+      "lang": "zh-cn",
+      "list": [
+        {
+          "record_type": "char",
+          "seqId": "871",
+          "kind": "draw",
+          "rarity": 4,
+          "isNew": false,
+          "gachaTs": "1787227267215",
+          "poolId": "special_1_4_2",
+          "poolName": "晨星于此闪耀",
+          "pool_type": "E_CharacterGachaPoolType_Special",
+          "charId": "chr_0019_karin",
+          "charName": "秋栗",
+          "isFree": false
+        },
+        {
+          "record_type": "char",
+          "seqId": "873",
+          "kind": "draw",
+          "rarity": 4,
+          "isNew": false,
+          "gachaTs": "1787227422906",
+          "poolId": "special_1_4_2",
+          "poolName": "晨星于此闪耀",
+          "pool_type": "E_CharacterGachaPoolType_Special",
+          "charId": "chr_0022_bounda",
+          "charName": "萤石",
+          "isFree": false
+        },
+        {
+          "record_type": "char",
+          "seqId": "875",
+          "kind": "draw",
+          "rarity": 4,
+          "isNew": false,
+          "gachaTs": "1787313960482",
+          "poolId": "special_1_4_2",
+          "poolName": "晨星于此闪耀",
+          "pool_type": "E_CharacterGachaPoolType_Special",
+          "charId": "chr_0023_antal",
+          "charName": "安塔尔",
+          "isFree": false
+        }
+      ]
+    }
+  ]
+}

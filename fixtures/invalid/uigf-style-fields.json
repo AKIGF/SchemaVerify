@@ -1,0 +1,27 @@
+{
+  "info": {
+    "format": "AKIGF",
+    "version": "v1.0",
+    "export_app": "反例：改用 UIGF 风格的字段",
+    "export_app_version": "1.0.0",
+    "export_timestamp": 1796436000000
+  },
+  "endfield": [
+    {
+      "serverId": "1",
+      "roleId": "1234567890",
+      "lang": "zh-cn",
+      "list": [
+        {
+          "record_type": "char",
+          "gacha_type": "special_1_4_2",
+          "item_id": "chr_0019_karin",
+          "name": "秋栗",
+          "rank_type": "4",
+          "time": "2026-08-20 20:01:07",
+          "id": "871"
+        }
+      ]
+    }
+  ]
+}

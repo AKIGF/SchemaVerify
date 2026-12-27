@@ -1,0 +1,388 @@
+{
+  "info": {
+    "format": "AKIGF",
+    "version": "v1.0",
+    "export_app": "AKIGF 示例（虚构数据）",
+    "export_app_version": "1.0.0",
+    "export_timestamp": 1796436000000
+  },
+  "arknights": [
+    {
+      "uid": "12345678",
+      "channelMasterId": 1,
+      "list": [
+        {
+          "gachaTs": "1771333533418",
+          "pos": 0,
+          "category": "classic",
+          "poolId": "CLASSIC_EXAMPLE_01",
+          "poolName": "中坚寻访",
+          "charId": "char_123_fang",
+          "charName": "芬",
+          "rarity": 2,
+          "isNew": false
+        },
+        {
+          "gachaTs": "1770697079082",
+          "pos": 9,
+          "category": "normal",
+          "poolId": "NORM_EXAMPLE_01",
+          "poolName": "常驻标准寻访",
+          "charId": "char_123_fang",
+          "charName": "芬",
+          "rarity": 2,
+          "isNew": false
+        },
+        {
+          "gachaTs": "1770697079082",
+          "pos": 8,
+          "category": "normal",
+          "poolId": "NORM_EXAMPLE_01",
+          "poolName": "常驻标准寻访",
+          "charId": "char_192_falco",
+          "charName": "翎羽",
+          "rarity": 2,
+          "isNew": false
+        },
+        {
+          "gachaTs": "1770697079082",
+          "pos": 7,
+          "category": "normal",
+          "poolId": "NORM_EXAMPLE_01",
+          "poolName": "常驻标准寻访",
+          "charId": "char_121_lava",
+          "charName": "炎熔",
+          "rarity": 2,
+          "isNew": false
+        },
+        {
+          "gachaTs": "1770697079082",
+          "pos": 6,
+          "category": "normal",
+          "poolId": "NORM_EXAMPLE_01",
+          "poolName": "常驻标准寻访",
+          "charId": "char_122_beagle",
+          "charName": "米格鲁",
+          "rarity": 2,
+          "isNew": false
+        },
+        {
+          "gachaTs": "1770697079082",
+          "pos": 5,
+          "category": "normal",
+          "poolId": "NORM_EXAMPLE_01",
+          "poolName": "常驻标准寻访",
+          "charId": "char_103_angel",
+          "charName": "能天使",
+          "rarity": 5,
+          "isNew": true
+        },
+        {
+          "gachaTs": "1770697079082",
+          "pos": 4,
+          "category": "normal",
+          "poolId": "NORM_EXAMPLE_01",
+          "poolName": "常驻标准寻访",
+          "charId": "char_151_myrtle",
+          "charName": "桃金娘",
+          "rarity": 3,
+          "isNew": false
+        },
+        {
+          "gachaTs": "1770697079082",
+          "pos": 3,
+          "category": "normal",
+          "poolId": "NORM_EXAMPLE_01",
+          "poolName": "常驻标准寻访",
+          "charId": "char_120_hibisc",
+          "charName": "芙蓉",
+          "rarity": 2,
+          "isNew": false
+        },
+        {
+          "gachaTs": "1770697079082",
+          "pos": 2,
+          "category": "normal",
+          "poolId": "NORM_EXAMPLE_01",
+          "poolName": "常驻标准寻访",
+          "charId": "char_120_hibisc",
+          "charName": "芙蓉",
+          "rarity": 2,
+          "isNew": false
+        },
+        {
+          "gachaTs": "1770697079082",
+          "pos": 1,
+          "category": "normal",
+          "poolId": "NORM_EXAMPLE_01",
+          "poolName": "常驻标准寻访",
+          "charId": "char_290_vigna",
+          "charName": "红豆",
+          "rarity": 3,
+          "isNew": false
+        },
+        {
+          "gachaTs": "1770697079082",
+          "pos": 0,
+          "category": "normal",
+          "poolId": "NORM_EXAMPLE_01",
+          "poolName": "常驻标准寻访",
+          "charId": "char_124_kroos",
+          "charName": "克洛丝",
+          "rarity": 2,
+          "isNew": false
+        }
+      ],
+      "legacy_list": [
+        {
+          "ts": 1718000460,
+          "pool": "常驻标准寻访",
+          "chars": [
+            {
+              "name": "安德切尔",
+              "rarity": 2,
+              "isNew": false
+            },
+            {
+              "name": "史都华德",
+              "rarity": 2,
+              "isNew": false
+            },
+            {
+              "name": "杜宾",
+              "rarity": 3,
+              "isNew": false
+            },
+            {
+              "name": "卡缇",
+              "rarity": 2,
+              "isNew": false
+            },
+            {
+              "name": "梓兰",
+              "rarity": 2,
+              "isNew": false
+            },
+            {
+              "name": "斑点",
+              "rarity": 2,
+              "isNew": false
+            },
+            {
+              "name": "空爆",
+              "rarity": 2,
+              "isNew": false
+            },
+            {
+              "name": "月见夜",
+              "rarity": 2,
+              "isNew": false
+            },
+            {
+              "name": "古米",
+              "rarity": 3,
+              "isNew": false
+            },
+            {
+              "name": "玫兰莎",
+              "rarity": 2,
+              "isNew": false
+            }
+          ]
+        },
+        {
+          "ts": 1718000000,
+          "pool": "常驻标准寻访",
+          "chars": [
+            {
+              "name": "红豆",
+              "rarity": 3,
+              "isNew": true
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "endfield": [
+    {
+      "serverId": "1",
+      "roleId": "1234567890",
+      "uid": "987654321",
+      "channelMasterId": 1,
+      "lang": "zh-cn",
+      "list": [
+        {
+          "record_type": "char",
+          "seqId": "1056",
+          "kind": "gift_intel_book",
+          "nameText": "寻访情报书",
+          "gachaTs": "1792037871684",
+          "poolId": "special_1_6_1",
+          "poolName": "万物更新",
+          "poolVersion": null,
+          "pool_type": "E_CharacterGachaPoolType_Special"
+        },
+        {
+          "record_type": "char",
+          "seqId": "1025",
+          "kind": "draw",
+          "nameText": "祀",
+          "rarity": 6,
+          "isNew": true,
+          "gachaTs": "1792037743436",
+          "poolId": "special_1_6_1",
+          "poolName": "万物更新",
+          "poolVersion": null,
+          "pool_type": "E_CharacterGachaPoolType_Special",
+          "charId": "chr_0036_jsspsi",
+          "charName": "祀",
+          "isFree": false
+        },
+        {
+          "record_type": "char",
+          "seqId": "873",
+          "kind": "draw",
+          "nameText": "萤石",
+          "rarity": 4,
+          "isNew": false,
+          "gachaTs": "1787227422906",
+          "poolId": "special_1_4_2",
+          "poolName": "晨星于此闪耀",
+          "poolVersion": null,
+          "pool_type": "E_CharacterGachaPoolType_Special",
+          "charId": "chr_0022_bounda",
+          "charName": "萤石",
+          "isFree": true
+        },
+        {
+          "record_type": "char",
+          "seqId": "872",
+          "kind": "gift_intel_book",
+          "nameText": "寻访情报书",
+          "gachaTs": "1787227267215",
+          "poolId": "special_1_4_2",
+          "poolName": "晨星于此闪耀",
+          "poolVersion": null,
+          "pool_type": "E_CharacterGachaPoolType_Special"
+        },
+        {
+          "record_type": "char",
+          "seqId": "871",
+          "kind": "draw",
+          "nameText": "秋栗",
+          "rarity": 4,
+          "isNew": false,
+          "gachaTs": "1787227267215",
+          "poolId": "special_1_4_2",
+          "poolName": "晨星于此闪耀",
+          "poolVersion": null,
+          "pool_type": "E_CharacterGachaPoolType_Special",
+          "charId": "chr_0019_karin",
+          "charName": "秋栗",
+          "isFree": false
+        },
+        {
+          "record_type": "char",
+          "seqId": "unknown",
+          "kind": "draw",
+          "rarity": 4,
+          "gachaTs": "1787140000000",
+          "poolId": "special_1_4_2",
+          "poolName": "晨星于此闪耀",
+          "charName": "秋栗"
+        },
+        {
+          "record_type": "char",
+          "seqId": "unknown",
+          "kind": "draw",
+          "rarity": 4,
+          "gachaTs": "1787140000000",
+          "poolId": "special_1_4_2",
+          "poolName": "晨星于此闪耀",
+          "charName": "安塔尔"
+        },
+        {
+          "record_type": "weapon",
+          "seqId": "290",
+          "kind": "gift_weapon",
+          "nameText": "玉中身",
+          "gachaTs": "1794377162494",
+          "poolId": "weaponbox_1_6_1",
+          "poolName": "篆玉申领",
+          "poolVersion": null,
+          "poolType": "normal",
+          "giftRewardLabel": "篆玉赠礼"
+        },
+        {
+          "record_type": "weapon",
+          "seqId": "119",
+          "kind": "gift_weapon_box",
+          "nameText": "补充武库箱·篆玉",
+          "gachaTs": "1792038254843",
+          "poolId": "weaponbox_1_6_1",
+          "poolName": "篆玉申领",
+          "poolVersion": null,
+          "poolType": "normal"
+        },
+        {
+          "record_type": "weapon",
+          "seqId": "60",
+          "kind": "draw",
+          "nameText": "玉中身",
+          "rarity": 6,
+          "isNew": true,
+          "gachaTs": "1792037982199",
+          "poolId": "weaponbox_1_6_1",
+          "poolName": "篆玉申领",
+          "poolVersion": null,
+          "poolType": "normal",
+          "weaponId": "wpn_claym_0018",
+          "weaponName": "玉中身",
+          "weaponType": "E_WeaponType_Claymores"
+        },
+        {
+          "record_type": "weapon",
+          "seqId": "47",
+          "kind": "draw",
+          "rarity": 6,
+          "isNew": true,
+          "gachaTs": "1769238381938",
+          "poolId": "weponbox_1_0_1",
+          "poolName": "熔铸申领",
+          "weaponId": "wpn_funnel_0010",
+          "weaponName": "骑士精神",
+          "weaponType": "E_WeaponType_Wand"
+        },
+        {
+          "record_type": "char",
+          "seqId": "21",
+          "kind": "draw",
+          "rarity": 4,
+          "isNew": false,
+          "gachaTs": "1769073164712",
+          "poolId": "standard",
+          "poolName": "基础寻访",
+          "pool_type": "E_CharacterGachaPoolType_Standard",
+          "charId": "chr_0019_karin",
+          "charName": "秋栗",
+          "isFree": false
+        },
+        {
+          "record_type": "char",
+          "seqId": "20",
+          "kind": "draw",
+          "rarity": 4,
+          "isNew": true,
+          "gachaTs": "1769072324787",
+          "poolId": "beginner",
+          "poolName": "启程寻访",
+          "pool_type": "E_CharacterGachaPoolType_Beginner",
+          "charId": "chr_0022_bounda",
+          "charName": "萤石",
+          "isFree": false
+        }
+      ]
+    }
+  ]
+}

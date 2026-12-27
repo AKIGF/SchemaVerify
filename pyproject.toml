@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "akigf"
+version = "1.0.0.dev0"
+description = "AKIGF（统一可交换寻访记录标准）的 Python 参考实现"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+dependencies = ["pydantic>=2.11,<3", "typing-extensions>=4.12"]
+
+[project.scripts]
+akigf-validate = "akigf.cli:main"
+
+[project.optional-dependencies]
+sign = ["cryptography>=42"]
+dev = ["akigf[sign]", "datamodel-code-generator==0.115.0", "jsonschema>=4.23"]
+
+[tool.setuptools]
+packages = ["akigf"]
+package-dir = { "" = "python" }
+package-data = { akigf = ["py.typed"] }
+
+# 在仓库根目录运行 datamodel-codegen，即可重新生成 python/akigf/v1.py
+[tool.datamodel-codegen]
+input = "schema/akigf-v1.0.schema.json"
+input-file-type = "jsonschema"
+output = "python/akigf/v1.py"
+output-model-type = "pydantic_v2.BaseModel"
+target-python-version = "3.10"
+target-pydantic-version = "2.11"
+base-class = ".rules.OpenModel"
+custom-file-header = """
+# SPDX-License-Identifier: MIT
+# 由 datamodel-code-generator 根据 schema/akigf-v1.0.schema.json 生成，不得手工修改。
+# 维护步骤见 tests/README.md。生成器未覆盖的规则见 rules.py。
+"""
+formatters = ["builtin"]
+strict-nullable = true
+use-annotated = true
+use-type-alias = true
+use-schema-description = true
+use-field-description = true
+use-single-line-docstring = true
+use-double-quotes = true
+omit-redundant-constraints = true

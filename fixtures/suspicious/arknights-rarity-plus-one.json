@@ -1,0 +1,27 @@
+{
+  "info": {
+    "format": "AKIGF",
+    "version": "v1.0",
+    "export_app": "可疑：星级多加了 1",
+    "export_app_version": "1.0.0",
+    "export_timestamp": 1796436000000
+  },
+  "arknights": [
+    {
+      "uid": "12345678",
+      "list": [
+        {
+          "gachaTs": "1770697079082",
+          "pos": 5,
+          "category": "normal",
+          "poolId": "NORM_EXAMPLE_01",
+          "poolName": "常驻标准寻访",
+          "charId": "char_103_angel",
+          "charName": "能天使",
+          "rarity": 6,
+          "isNew": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "info": {
+    "format": "AKIGF",
+    "version": "v1.0",
+    "export_app": "反例：来源没有序列号时省略了 seqId，未写作 unknown",
+    "export_app_version": "1.0.0",
+    "export_timestamp": 1796436000000
+  },
+  "endfield": [
+    {
+      "serverId": "1",
+      "roleId": "1234567890",
+      "lang": "zh-cn",
+      "list": [
+        {
+          "record_type": "char",
+          "kind": "draw",
+          "rarity": 4,
+          "isNew": false,
+          "gachaTs": "1769073164712",
+          "poolId": "standard",
+          "poolName": "基础寻访",
+          "pool_type": "E_CharacterGachaPoolType_Standard",
+          "charId": "chr_0019_karin",
+          "charName": "秋栗",
+          "isFree": false
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "info": {
+    "format": "AKIGF",
+    "version": "v1.0",
+    "export_app": "AKIGF 扩展示例（虚构数据）",
+    "export_app_version": "1.0.0",
+    "export_timestamp": 1796436000000
+  },
+  "arknights": [
+    {
+      "uid": "12345678",
+      "list": [
+        {
+          "gachaTs": "1796400000123",
+          "pos": 0,
+          "category": "new_fest",
+          "poolId": "NEWTYPE_1_0_1",
+          "poolName": "新的卡池分类",
+          "charId": "char_103_angel",
+          "charName": "能天使",
+          "rarity": 5,
+          "isNew": false,
+          "someapp_note": "常用干员"
+        }
+      ]
+    }
+  ],
+  "endfield": [
+    {
+      "serverId": "1",
+      "roleId": "1234567890",
+      "lang": "zh-cn",
+      "list": [
+        {
+          "record_type": "newtype",
+          "seqId": "1",
+          "kind": "draw",
+          "nameText": "新的记录类型",
+          "rarity": 5,
+          "gachaTs": "1796400000456",
+          "poolId": "newtype_box_1",
+          "newItemId": "new_0001"
+        },
+        {
+          "record_type": "char",
+          "seqId": "2002",
+          "kind": "gift_new",
+          "nameText": "新的赠礼",
+          "gachaTs": "1796400000123",
+          "poolId": "newtype_2_0_1",
+          "poolName": "新的卡池类型",
+          "poolVersion": null,
+          "pool_type": "E_CharacterGachaPoolType_NewType"
+        },
+        {
+          "record_type": "char",
+          "seqId": "2001",
+          "kind": "draw",
+          "nameText": "祀",
+          "rarity": 6,
+          "isNew": false,
+          "gachaTs": "1796400000123",
+          "poolId": "newtype_2_0_1",
+          "poolName": "新的卡池类型",
+          "poolVersion": null,
+          "pool_type": "E_CharacterGachaPoolType_NewType",
+          "charId": "chr_0036_jsspsi",
+          "charName": "祀",
+          "isFree": false,
+          "newOfficialField": null,
+          "newOfficialText": "",
+          "newOfficialNumber": 0.5,
+          "newOfficialObject": {
+            "id": "9007199254740993",
+            "label": null
+          },
+          "newOfficialList": [
+            2,
+            1,
+            null
+          ]
+        }
+      ],
+      "someapp_tags": [
+        "主账号",
+        "常用"
+      ],
+      "otherapp_options": {
+        "color": "#ffcc00",
+        "note": null
+      }
+    }
+  ],
+  "nextgame": [
+    {
+      "uid": "1",
+      "list": [
+        {
+          "id": "1",
+          "newField": null
+        }
+      ]
+    }
+  ],
+  "someapp_theme": "dark"
+}

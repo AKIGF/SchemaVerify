@@ -1,0 +1,38 @@
+{
+  "info": {
+    "format": "AKIGF",
+    "version": "v1.0",
+    "export_app": "反例：gachaTs 写作数字，或仅精确到秒",
+    "export_app_version": "1.0.0",
+    "export_timestamp": 1796436000000
+  },
+  "arknights": [
+    {
+      "uid": "12345678",
+      "list": [
+        {
+          "gachaTs": 1770697079082,
+          "pos": 0,
+          "category": "normal",
+          "poolId": "NORM_EXAMPLE_01",
+          "poolName": "常驻标准寻访",
+          "charId": "char_124_kroos",
+          "charName": "克洛丝",
+          "rarity": 2,
+          "isNew": false
+        },
+        {
+          "gachaTs": "1770697079",
+          "pos": 1,
+          "category": "normal",
+          "poolId": "NORM_EXAMPLE_01",
+          "poolName": "常驻标准寻访",
+          "charId": "char_290_vigna",
+          "charName": "红豆",
+          "rarity": 3,
+          "isNew": false
+        }
+      ]
+    }
+  ]
+}

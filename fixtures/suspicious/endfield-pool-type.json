@@ -1,0 +1,60 @@
+{
+  "info": {
+    "format": "AKIGF",
+    "version": "v1.0",
+    "export_app": "可疑：卡池类型有误",
+    "export_app_version": "1.0.0",
+    "export_timestamp": 1796436000000
+  },
+  "endfield": [
+    {
+      "serverId": "1",
+      "roleId": "1234567890",
+      "lang": "zh-cn",
+      "list": [
+        {
+          "record_type": "char",
+          "seqId": "23",
+          "kind": "draw",
+          "rarity": 4,
+          "isNew": false,
+          "gachaTs": "1769073164712",
+          "poolId": "standard",
+          "poolName": "基础寻访",
+          "pool_type": "E_CharacterGachaPoolType_Special",
+          "charId": "chr_0019_karin",
+          "charName": "秋栗",
+          "isFree": false
+        },
+        {
+          "record_type": "char",
+          "seqId": "22",
+          "kind": "draw",
+          "rarity": 4,
+          "isNew": false,
+          "gachaTs": "1769073164712",
+          "poolId": "standard",
+          "poolName": "基础寻访",
+          "pool_type": "normal",
+          "charId": "chr_0019_karin",
+          "charName": "秋栗",
+          "isFree": false
+        },
+        {
+          "record_type": "char",
+          "seqId": "21",
+          "kind": "draw",
+          "rarity": 4,
+          "isNew": false,
+          "gachaTs": "1769073164712",
+          "poolId": "standard",
+          "poolName": "基础寻访",
+          "pool_type": "E_CharacterGachaPoolType_Standrad",
+          "charId": "chr_0019_karin",
+          "charName": "秋栗",
+          "isFree": false
+        }
+      ]
+    }
+  ]
+}
