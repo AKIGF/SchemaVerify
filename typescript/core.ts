@@ -5,7 +5,7 @@ import type { ErrorObject } from 'ajv'
 type ArknightsAccount = {
   uid: string
   list: { gachaTs: string; pos: number }[]
-  legacy_list?: { ts: number; pool: string }[]
+  legacy_list?: { ts: number }[]
 }
 type EndfieldAccount = {
   serverId: string
@@ -37,7 +37,7 @@ const locales = {
     drawKey: '同一账号内的 gachaTs 和 pos 组合重复。',
     drawOrder: '记录应按 gachaTs 从大到小排列。时间相同时，按 pos 从大到小排列。',
     legacyOrder: '旧数据应按 ts 从大到小排列。',
-    legacyKey: '同一账号内的 ts 和 pool 组合重复。',
+    legacyKey: '同一账号内的 ts 重复。',
     role: '同一份档案中，serverId 和 roleId 的组合不应重复。',
     recordOrder: '同类记录应按时间从新到旧排列。',
     sequenceOrder: '同类记录的已知序列号应按数值递减，不能重复。',
@@ -80,7 +80,7 @@ const locales = {
     drawKey: 'This account already has a record with the same gachaTs and pos.',
     drawOrder: 'Order records by descending gachaTs. For matching timestamps, order by descending pos.',
     legacyOrder: 'Order legacy records by descending ts.',
-    legacyKey: 'This account already has a legacy record with the same ts and pool.',
+    legacyKey: 'This account already has a legacy record with the same ts.',
     role: 'Another account in this file has the same serverId and roleId.',
     recordOrder: 'List records of the same type from newest to oldest.',
     sequenceOrder: 'Known sequence numbers for each record type must be in strictly decreasing numerical order.',
@@ -278,14 +278,11 @@ function checkRecords(archive: Archive, largePositions: Map<string, Magnitude>, 
         if (order > 0) return { path, message: messages.drawOrder }
       }
     }
-    const pools = new Set<string>()
     let last = Infinity
-    for (const [j, { ts, pool }] of (account.legacy_list ?? []).entries()) {
+    for (const [j, { ts }] of (account.legacy_list ?? []).entries()) {
       const path = root + '.legacy_list[' + j + ']'
       if (ts > last) return { path, message: messages.legacyOrder }
-      if (ts !== last) pools.clear()
-      if (pools.has(pool)) return { path, message: messages.legacyKey }
-      pools.add(pool)
+      if (ts === last) return { path, message: messages.legacyKey }
       last = ts
     }
   }

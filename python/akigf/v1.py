@@ -73,7 +73,7 @@ class ArknightsEvent(OpenModel):
     rarity: Annotated[int, Field(ge=0)]
     """稀有度，从 0 开始。0 表示 1★，5 表示 6★"""
     isNew: bool | None = None
-    """是否首次获得"""
+    """是否首次获得。省略表示未知，与 false 含义不同"""
 
 
 class ArknightsLegacyChar(OpenModel):
@@ -84,7 +84,7 @@ class ArknightsLegacyChar(OpenModel):
     rarity: Annotated[int, Field(ge=0)]
     """稀有度，从 0 开始。0 表示 1★，5 表示 6★"""
     isNew: bool | None = None
-    """是否首次获得"""
+    """是否首次获得。省略表示未知，与 false 含义不同"""
 
 
 class EndfieldEvent(OpenModel):
@@ -103,7 +103,7 @@ class EndfieldEvent(OpenModel):
     rarity: Annotated[int | None, Field(ge=1)] = None
     """星级，须为正整数，如 6 表示 6★。干员寻访和武库申领的抽取记录（kind 为 draw）必填"""
     isNew: bool | None = None
-    """是否首次获得"""
+    """是否首次获得。省略表示未知，与 false 含义不同"""
     gachaTs: Millis
     """寻访或申领时间，13 位 Unix 毫秒时间戳。时间仅精确到秒时，末三位填 000。同一次十连的时间戳相同"""
     poolId: Text
@@ -158,10 +158,10 @@ class ArknightsLegacyEvent(OpenModel):
 
     ts: Annotated[int, Field(ge=1000000000, le=9999999999)]
     """寻访时间，以秒为单位的 Unix 时间戳"""
-    pool: Text
-    """卡池名称"""
+    pool: Text | None = None
+    """卡池名称。填 unknown 或省略均表示未知"""
     chars: Annotated[list[ArknightsLegacyChar], Field(min_length=1)]
-    """本次寻访获得的干员列表，按原有顺序排列，至少包含一名干员"""
+    """本次寻访获得的干员列表，从第 1 抽起依次排列，至少包含一名干员"""
 
 
 class EndfieldAccount(OpenModel):
