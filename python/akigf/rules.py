@@ -123,8 +123,7 @@ def _akigf(doc: Any) -> None:
 
 def _arknights_account(account: Any) -> None:
     _newest_first("list", "(gachaTs, pos)", ((i, (int(e.gachaTs), e.pos)) for i, e in enumerate(account.list_)), unique=True)
-    _newest_first("legacy_list", "ts", ((i, e.ts) for i, e in enumerate(account.legacy_list)), unique=False)
-    _unique(account.legacy_list, "ts", "pool")
+    _newest_first("legacy_list", "ts", ((i, e.ts) for i, e in enumerate(account.legacy_list)), unique=True)
 
 
 def _endfield_account(account: Any) -> None:

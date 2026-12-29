@@ -25,11 +25,13 @@ test('中英文提示对应相同的字段与判断结果', () => {
   }
 })
 
-// 复用整份档案及账号用例，覆盖跨记录的主键和排序要求。
+// 复用档案、账号和明日方舟记录的共享用例。
 for (const [type, wrap] of Object.entries({
   Akigf: (value) => value,
   Signature: (signature) => ({ info, signature }),
   ArknightsAccount: (account) => ({ info, arknights: [account] }),
+  ArknightsEvent: (event) => ({ info, arknights: [{ uid: '1', list: [event] }] }),
+  ArknightsLegacyEvent: (event) => ({ info, arknights: [{ uid: '1', list: [], legacy_list: [event] }] }),
   EndfieldAccount: (account) => ({ info, endfield: [account] }),
 })) {
   const { base, cases } = groups.find((group) => group.class === type)
@@ -41,6 +43,22 @@ for (const [type, wrap] of Object.entries({
     }
   })
 }
+
+test('旧数据的 ts 重复或顺序有误时，中英文提示均指向相应记录', () => {
+  const { base: legacy } = groups.find((group) => group.class === 'ArknightsLegacyEvent')
+  const path = '$.arknights[0].legacy_list[1]'
+  for (const lang of ['zh-CN', 'en']) {
+    const check = (next) => checkArchive(JSON.stringify({
+      info, arknights: [{ uid: '1', list: [], legacy_list: [legacy, next] }],
+    }), [], lang)
+    assert.deepEqual(check({ ...legacy, pool: '甲' }), {
+      path, message: lang === 'en' ? 'This account already has a legacy record with the same ts.' : '同一账号内的 ts 重复。',
+    })
+    assert.deepEqual(check({ ...legacy, ts: legacy.ts + 1 }), {
+      path, message: lang === 'en' ? 'Order legacy records by descending ts.' : '旧数据应按 ts 从大到小排列。',
+    })
+  }
+})
 
 test('重复字段、BOM、整数写法和自定义字段', () => {
   const source = JSON.stringify({ info })

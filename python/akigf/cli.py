@@ -271,18 +271,26 @@ def check_precision(times: set[str], path: str, advice: str, report: Report) -> 
 
 
 def check_arknights(account: ArknightsAccount, base: str, report: Report) -> int:
-    pools: dict[str, str] = {}
+    counts = Counter(e.gachaTs for e in account.list_)
+    first = None
     for i, event in enumerate(account.list_):
         path = f"{base}.list.{i}"
         note_missing_fields(event, path, report)
         if event.rarity > 5:
             report.hint(path, f"rarity 为 {event.rarity}：明日方舟的 rarity 从 0 开始，6★ 为 5，可能多加了 1")
-        if pools.setdefault(event.gachaTs, event.poolId) != event.poolId:
+        # 单抽的 pos 为 0，十连为 0 至 9。记录按 pos 降序排列，条数为 2 至 9 或与首条记录的 pos 不符时，即为不完整。
+        if first is None or event.gachaTs != first.gachaTs:
+            first = event
+            if 1 < counts[event.gachaTs] < 10 or counts[event.gachaTs] != event.pos + 1:
+                report.hint(path, "同一次寻访（gachaTs 相同）的记录不完整：来源完整时，建议一并导出")
+        elif first.poolId != event.poolId:
             report.hint(path, "同一次寻访（gachaTs 相同）的记录，poolId 却不一致")
-    check_precision(set(pools), f"{base}.list", "不推荐将旧数据的秒级时间戳补零后写入 list", report)
+    check_precision(set(counts), f"{base}.list", "不推荐将旧数据的秒级时间戳补零后写入 list", report)
     legacy = account.legacy_list
-    seconds = {int(ts) // 1000 for ts in pools}
+    seconds = {int(ts) // 1000 for ts in counts}
     for i, event in enumerate(legacy):
+        if event.pool in (None, "unknown"):
+            report.hint(f"{base}.legacy_list.{i}", "旧数据没有卡池名称：来源提供时应写入 pool，否则无法确定所属卡池")
         if any(c.rarity > 5 for c in event.chars):
             report.hint(f"{base}.legacy_list.{i}", "chars 中有大于 5 的 rarity：明日方舟的 rarity 从 0 开始，可能多加了 1")
         if any(event.ts + gap in seconds for gap in range(-2, 3)):  # 核对 list 和 legacy_list 中时间相近的记录

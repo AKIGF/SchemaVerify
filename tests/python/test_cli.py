@@ -107,7 +107,9 @@ class CommandLine(unittest.TestCase):
             ("明日方舟从旧到新", json.dumps(file(arknights=[{"uid": "1", "list": [ARKNIGHTS, {**ARKNIGHTS, "pos": 6}], "legacy_list": []}])),
              ["arknights.0：list.1 的 (gachaTs, pos) 未小于前面的记录"]),
             ("旧数据从旧到新", json.dumps(file(arknights=[{"uid": "1", "list": [], "legacy_list": [{**LEGACY, "ts": 1717000000}, LEGACY]}])),
-             ["arknights.0：legacy_list.1 的 ts 晚于前面的记录"]),
+             ["arknights.0：legacy_list.1 的 ts 未小于前面的记录"]),
+            ("旧数据的 ts 重复", json.dumps(file(arknights=[{"uid": "1", "list": [], "legacy_list": [LEGACY, without(LEGACY, "pool")]}])),
+             ["arknights.0：legacy_list.1 的 ts 未小于前面的记录：记录须从新到旧排列，且不得重复"]),
             ("仅有外层的 uid", json.dumps(outer), ["endfield.0.roleId：缺少必填字段，应写入游戏内显示的 UID"]),
         ):
             with self.subTest(name):
@@ -267,7 +269,7 @@ class CommandLine(unittest.TestCase):
     def test_values(self):
         """已知的官方取值不作提醒；尚未识别的、互相矛盾的须予提醒。"""
         char, weapon = {**CHAR, "record_type": "char", "pool_type": SPECIAL}, {**WEAPON, "record_type": "weapon"}
-        doctor = {"uid": "1", "list": [{**ARKNIGHTS, "category": "normal"}]}
+        doctor = {"uid": "1", "list": [{**ARKNIGHTS, "category": "normal", "pos": 0}]}
         self.assertEqual(self.hints(signed(file(arknights=[doctor], endfield=[account(char, weapon)]))), {})
         whole_seconds = [{**char, "seqId": seq, "gachaTs": f"178722726{seq}000"} for seq in "21"]
         poor = {"record_type": "unknown", "seqId": "unknown", "kind": "unknown", "gachaTs": TS, "poolId": "new_1"}
@@ -291,6 +293,8 @@ class CommandLine(unittest.TestCase):
             (file(endfield=[account({**weapon, "poolType": "nomal"})]), "尚未识别的 poolType 'nomal'"),
             (file(endfield=[account({**weapon, "weaponType": "E_WeaponType_Lanse"})]), "尚未识别的 weaponType 'E_WeaponType_Lanse'"),
             (file(arknights=[{**doctor, "list": [{**doctor["list"][0], "rarity": 6}]}]), "可能多加了 1"),
+            (file(arknights=[{**doctor, "list": [{**doctor["list"][0], "pos": 9, "poolId": "NORM_2"},
+                                                 *({**doctor["list"][0], "pos": pos} for pos in range(8, -1, -1))]}]), "poolId 却不一致"),
             (file(arknights=[{**doctor, "list": [{**doctor["list"][0], "gachaTs": ts} for ts in ("1770697080000", "1770697079000")]}]),
              "不推荐将旧数据的秒级时间戳补零后写入 list"),
         ):
@@ -300,6 +304,31 @@ class CommandLine(unittest.TestCase):
         for gap in range(-3, 4):  # 新旧接口给出的时间至多相差 2 秒
             hints = self.hints(file(arknights=[{**doctor, "legacy_list": [{**LEGACY, "ts": int(ARKNIGHTS["gachaTs"]) // 1000 + gap}]}]))
             self.assertEqual([*hints], ["list 中有相差 2 秒以内的记录，同一次寻访可能重复写入"] * (abs(gap) < 3))
+
+    def test_legacy_missing_pool(self):
+        """旧数据的卡池名称未知时仅作提醒。"""
+        message = "旧数据没有卡池名称：来源提供时应写入 pool，否则无法确定所属卡池"
+        for event, missing in ((without(LEGACY, "pool"), True), ({**LEGACY, "pool": "unknown"}, True), (LEGACY, False)):
+            with self.subTest(pool=event.get("pool")):
+                doc = file(arknights=[{"uid": "1", "list": [], "legacy_list": [event]}])
+                self.assertEqual(self.hints(doc), {message: [1, "arknights.0.legacy_list.0"]} if missing else {})
+                code, output = self.run_tool(validate, self.write("in.json", doc))
+                self.assertEqual(code, 0, output)
+
+    def test_arknights_pull_size(self):
+        """单抽和完整的十连不作提醒，记录不完整时每次寻访仅提醒一次。"""
+        draw = {**ARKNIGHTS, "category": "normal"}
+        single = {**draw, "gachaTs": TS, "pos": 0, "poolId": "NORM_2"}
+        message = "同一次寻访（gachaTs 相同）的记录不完整：来源完整时，建议一并导出"
+        for positions, incomplete in (((0,), False), (range(9, -1, -1), False), ((1, 0), True), (range(8, -1, -1), True),
+                                      ((5,), True), ((2, 0), True), ((2, 1), True)):
+            with self.subTest(positions=positions):
+                records = [single] + [{**draw, "pos": pos} for pos in positions]
+                doc = file(arknights=[{"uid": "1", "list": records}])
+                self.assertEqual(self.hints(doc), {message: [1, "arknights.0.list.1"]} if incomplete else {})
+                code, output = self.run_tool(validate, self.write("in.json", doc))
+                self.assertEqual(code, 0, output)
+                self.assertEqual(message in output, incomplete)
 
     def test_statistics(self):
         """抽取、赠礼和未确定的分别统计；尚未识别的 kind 不视为赠礼，也不依 rarity 判断。"""
